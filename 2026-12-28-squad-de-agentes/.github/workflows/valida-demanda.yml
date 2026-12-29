@@ -17,3 +17,7 @@ jobs:
           java-version: '21'
       - name: Confere todas as demandas
         run: java tools/ValidaDemanda.java
+      - name: Confere o segundo exemplo
+        run: java tools/ValidaDemanda.java exemplos/plataforma-de-cursos/demandas/DEM-001-certificado
+      - name: Confere que o validador ainda acha erro
+        run: "! java tools/ValidaDemanda.java testes/demanda-com-problemas"

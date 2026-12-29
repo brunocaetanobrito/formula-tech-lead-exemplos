@@ -1,0 +1,38 @@
+name: Tarefa de uma demanda
+description: Uma tarefa do plano da squad. Ela precisa se explicar sozinha.
+title: "[T-XX] "
+labels: ["tarefa"]
+body:
+  - type: input
+    id: demanda
+    attributes:
+      label: Demanda e tarefa
+      placeholder: DEM-001, T-02
+    validations:
+      required: true
+  - type: textarea
+    id: entrega
+    attributes:
+      label: O que entrega
+      placeholder: Separação com guarda até a loja fechar e consumo sem duplicar.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      description: Copie o texto dos critérios (CA-XX), e não só o código.
+    validations:
+      required: true
+  - type: textarea
+    id: testes
+    attributes:
+      label: Testes que provam
+      placeholder: "TS-05: loja fecha às 18h, guardadoAte é 18h do mesmo dia."
+    validations:
+      required: true
+  - type: input
+    id: depende
+    attributes:
+      label: Depende de
+      placeholder: T-01, ou nada

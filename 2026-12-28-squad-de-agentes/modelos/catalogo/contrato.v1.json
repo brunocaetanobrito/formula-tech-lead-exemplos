@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NomeDaMensagem.v1",
+  "description": "Comando ou evento, em uma frase: quem envia, quem recebe e para quê.",
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifica a mensagem. Repetiu, é duplicada."
+    },
+    "ocorridoEm": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando aconteceu, em UTC."
+    },
+    "entidadeId": {
+      "type": "string",
+      "description": "Troque pelo identificador do negócio. Exemplo: pedidoId."
+    }
+  },
+  "required": ["eventId", "ocorridoEm", "entidadeId"],
+  "examples": [
+    {
+      "eventId": "7b1f0c2e-6f0b-4c55-9a51-0d7f3c1b2a10",
+      "ocorridoEm": "2026-12-22T14:05:00Z",
+      "entidadeId": "exemplo-123"
+    }
+  ]
+}

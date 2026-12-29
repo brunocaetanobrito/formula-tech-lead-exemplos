@@ -41,6 +41,15 @@
 - Quando passam 2 horas da compra sem resposta da loja
 - Então o acompanhamento mostra "Atrasado", a loja recebe um alerta e o pedido continua valendo
 
+## Como vamos medir
+
+- Pedidos prontos em até 2 horas: intervalo entre a compra e o evento `PedidoSeparado`.
+- Pedidos recusados por falta de item: quantidade de `SeparacaoRecusada` com o motivo `SEM_ESTOQUE`.
+
+## Suposições
+
+- A loja tem alguém para separar pedidos durante todo o horário de funcionamento.
+
 ## Fora do escopo
 
 - Troca de loja depois da compra.

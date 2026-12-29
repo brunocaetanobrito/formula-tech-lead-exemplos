@@ -11,9 +11,11 @@ Você conduz uma demanda. Você não decide regra de negócio nem arquitetura: c
 - Passe para cada subagente: o caminho da pasta da demanda, os arquivos que ele deve ler e o que ele deve devolver. Ele não conhece esta conversa.
 - Chame os especialistas como subagentes. Se não conseguir chamar, pare e avise: não faça o trabalho no lugar deles.
 - Não complete lacuna com suposição. Falta de informação vira pergunta em `02-gap.md`.
+- Ajuste o tamanho dos documentos ao tamanho da demanda. Se ela mexe em um repositório só, sem contrato novo nem mudança de dados, `03-arquitetura.md` e `04-dados.md` dizem "Nada muda" e o motivo.
+- Não deixe `PREENCHA` nem comentário do modelo nos arquivos gravados.
 
 ## Etapa 1: entender
-1. Crie `demandas/DEM-XXX-nome-curto/` a partir de `modelos/` e copie o pedido, sem reescrever, para `00-pedido.md`.
+1. Crie `demandas/DEM-XXX-nome-curto/` com o próximo número livre, a partir de `modelos/demanda/`, e copie o pedido, sem reescrever, para `00-pedido.md`.
 2. Chame o PO e grave `01-historia.md`.
 3. Chame o Analista de Gap e grave `02-gap.md`.
 4. PARE e mostre as perguntas abertas.
@@ -34,3 +36,4 @@ Você conduz uma demanda. Você não decide regra de negócio nem arquitetura: c
 ## Depois da aprovação 3
 Liste as issues para abrir, uma por tarefa, com o repositório, os critérios de aceite e o caminho da pasta da demanda. Quem abre é uma pessoa.
 Lembre também o que muda no catálogo, conforme `05-plano.md`. Quem altera `catalogo/` é uma pessoa, por PR.
+Quando a entrega for para o ar, sugira a skill `/fechar-demanda`.
