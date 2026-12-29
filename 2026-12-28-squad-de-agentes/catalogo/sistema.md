@@ -30,6 +30,14 @@
 
 A fila usa o Service Bus na camada Standard, por causa da detecção de duplicadas. O tópico usa o Event Hubs na camada Standard, porque a Basic não aceita Kafka.
 
+## Como testar cada repositório
+
+| Repositório | Comando |
+|---|---|
+| casa-web | `npm test` |
+| casa-pedidos-api, casa-loja-worker, casa-notificador | `./mvnw test` |
+| casa-infra | `az bicep build --file main.bicep` |
+
 ## Fatos que mudam decisão
 
 - O site lê uma cópia do estoque. Quem sabe o saldo real da loja é o `casa-loja-worker`.

@@ -32,6 +32,12 @@
 - Comando inválido: vai para a fila de mensagens mortas do Service Bus, com alerta.
 - Evento inválido: o Event Hubs não tem fila de mensagens mortas própria ([documentação](https://learn.microsoft.com/azure/well-architected/service-guides/azure-event-hubs#reliability)). O consumidor grava o conteúdo e o erro em uma tabela, gera alerta e segue, para não travar a partição. Uma pessoa corrige e reprocessa.
 
+## Segurança e dados pessoais
+
+- O comando e os eventos levam o número do pedido, sem nome, telefone ou endereço (PRI-08).
+- casa-notificador busca o contato do cliente na hora do envio e não guarda em log.
+- casa-pedidos-api só mostra o acompanhamento para o dono do pedido.
+
 ## Decisões
 
 ### AD-01: confirmar só depois da separação

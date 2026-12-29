@@ -1,6 +1,15 @@
-# Ferramentas externas (opcional)
+# Opcional
 
-O exemplo funciona sem nenhuma delas.
+O exemplo funciona sem nada desta pasta. Traga uma peça por vez, quando ela resolver um problema que o time já tem.
+
+## Papéis a mais
+
+`agentes/` tem dois papéis prontos: Segurança e Operação. Para usar:
+
+1. Copie o arquivo para `.github/agents/`.
+2. Em `.github/agents/maestro.agent.md`, na etapa 2, acrescente a chamada depois do Arquiteto. Exemplo: "Chame Segurança com `03-arquitetura.md` e leve cada achado para o Arquiteto."
+
+Papel novo custa leitura e consumo. Se ele não mudou nenhuma decisão em três demandas, tire.
 
 ## Jira e Confluence
 
