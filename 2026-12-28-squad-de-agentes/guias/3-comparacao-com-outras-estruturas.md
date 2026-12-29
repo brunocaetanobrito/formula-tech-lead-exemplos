@@ -1,6 +1,6 @@
 # Comparação com outras estruturas
 
-Consulta feita em 29/12/2026, na documentação e nos repositórios públicos ligados abaixo. Nessas fontes não apareceu uma estrutura oficial única para uma solução com vários repositórios. Existem peças oficiais e projetos com ideias parecidas. Este exemplo junta as que ajudam a explicar o conceito.
+Consulta feita em 28/12/2026, na documentação e nos repositórios públicos ligados abaixo. Nessas fontes não apareceu uma estrutura oficial única para uma solução com vários repositórios. Existem peças oficiais e projetos com ideias parecidas. Este exemplo junta as que ajudam a explicar o conceito.
 
 ## O que é oficial e está igual aqui
 
