@@ -1,0 +1,29 @@
+name: Nova demanda
+description: Registre o pedido com as palavras do cliente
+title: "[Demanda] "
+labels: ["demanda"]
+body:
+  - type: textarea
+    id: pedido
+    attributes:
+      label: O que o cliente pediu?
+      description: Cole as palavras dele, sem traduzir para solução técnica.
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Que problema isso resolve?
+    validations:
+      required: true
+  - type: input
+    id: decisor
+    attributes:
+      label: Quem responde dúvida de negócio?
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Links úteis
+      description: História existente, página de documentação, tela. Sem dado pessoal.

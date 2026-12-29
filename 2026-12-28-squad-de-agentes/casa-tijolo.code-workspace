@@ -1,0 +1,11 @@
+{
+  // A squad vem primeiro. Coloque os repositórios da sua solução depois dela.
+  "folders": [
+    { "path": "." }
+    // { "path": "../casa-web" },
+    // { "path": "../casa-pedidos-api" },
+    // { "path": "../casa-loja-worker" },
+    // { "path": "../casa-notificador" },
+    // { "path": "../casa-infra" }
+  ]
+}

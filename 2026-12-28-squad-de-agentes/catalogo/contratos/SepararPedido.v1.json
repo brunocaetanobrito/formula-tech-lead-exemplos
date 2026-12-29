@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SepararPedido.v1",
+  "description": "Comando: a loja deve separar o pedido.",
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifica a mensagem. Repetiu, é duplicada."
+    },
+    "pedidoId": {
+      "type": "string"
+    },
+    "lojaId": {
+      "type": "string"
+    },
+    "ocorridoEm": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "itens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "sku",
+          "quantidade"
+        ]
+      }
+    },
+    "retirarAte": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "eventId",
+    "pedidoId",
+    "lojaId",
+    "ocorridoEm",
+    "itens"
+  ]
+}
