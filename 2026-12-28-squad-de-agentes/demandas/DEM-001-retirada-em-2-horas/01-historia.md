@@ -36,6 +36,11 @@
 - Quando o cliente escolhe retirar na loja
 - Então a opção de 2 horas não é oferecida
 
+### CA-07: prazo vencido
+- Dado um pedido em "separando"
+- Quando passam 2 horas da compra sem resposta da loja
+- Então o acompanhamento mostra "Atrasado", a loja recebe um alerta e o pedido continua valendo
+
 ## Fora do escopo
 
 - Troca de loja depois da compra.

@@ -4,7 +4,7 @@
 
 - casa-infra: alertas para mensagem parada em `separar-pedido` e para a fila de mensagens mortas; chave `retirada-2h`.
 - casa-loja-worker: calcula `guardadoAte` pelo horário da loja.
-- casa-pedidos-api: grava pedido e comando na mesma transação; consome os eventos da loja; recusa a opção de 2 horas para sob medida e a menos de 3 horas do fechamento.
+- casa-pedidos-api: grava pedido e comando na mesma transação; consome os eventos da loja; recusa a opção de 2 horas para sob medida e a menos de 3 horas do fechamento; mostra "atrasado" quando o prazo vence.
 - casa-notificador: avisa pronto e recusa, uma vez por pedido.
 - casa-web: opção de retirada e acompanhamento.
 
@@ -26,10 +26,11 @@
 ## Quando falha
 
 - Mensagem duplicada: o consumidor grava o `eventId` na mesma transação do efeito. Chave repetida, mensagem ignorada.
+- Aviso ao cliente: o envio sai do banco e não entra na transação. casa-notificador grava o `eventId` e o aviso pendente juntos, e um processo separado envia e marca como enviado, usando o `eventId` como chave de idempotência do canal (AD-04).
 - Evento fora de ordem: `pedidoId` é a chave da partição, e o estado final não volta para "separando".
-- Loja parada: a mensagem espera na fila e o alerta de mensagem parada avisa antes de o prazo de 2 horas vencer.
+- Loja parada: a mensagem espera na fila e o alerta de mensagem parada avisa antes de o prazo de 2 horas vencer. Se vencer, casa-pedidos-api mostra "atrasado". Um `PedidoSeparado` ou `SeparacaoRecusada` que chegue depois ainda muda o estado.
 - Comando inválido: vai para a fila de mensagens mortas do Service Bus, com alerta.
-- Evento inválido: o Event Hubs não tem fila de mensagens mortas. O consumidor registra o erro com o `eventId`, gera alerta e segue.
+- Evento inválido: o Event Hubs não tem fila de mensagens mortas própria ([documentação](https://learn.microsoft.com/azure/well-architected/service-guides/azure-event-hubs#reliability)). O consumidor grava o conteúdo e o erro em uma tabela, gera alerta e segue, para não travar a partição. Uma pessoa corrige e reprocessa.
 
 ## Decisões
 
@@ -47,3 +48,8 @@
 - Decisão: gravar dado e mensagem na mesma transação e publicar depois.
 - Alternativa descartada: salvar no banco e publicar em seguida.
 - Motivo: uma queda entre os dois passos deixaria pedido sem comando.
+
+### AD-04: na dúvida, repetir o aviso
+- Decisão: enviar primeiro e marcar como enviado depois, sempre com a mesma chave de idempotência.
+- Alternativa descartada: marcar antes de enviar. Uma queda no meio deixaria o cliente sem aviso.
+- Limite: mensagem repetida na entrada não gera outro aviso. Se o canal não aceitar chave de idempotência, uma queda entre enviar e marcar ainda pode repetir.

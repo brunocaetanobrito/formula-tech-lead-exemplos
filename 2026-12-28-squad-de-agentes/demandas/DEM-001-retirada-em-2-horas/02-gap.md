@@ -7,7 +7,7 @@
 
 ## Falta
 
-- casa-web: opção de retirada e telas de "separando", "pronto" e "não foi possível".
+- casa-web: opção de retirada e telas de "separando", "atrasado", "pronto" e "não foi possível".
 - casa-pedidos-api: estados de retirada e consumo dos eventos da loja.
 - casa-loja-worker: prazo de guarda diferente para retirada.
 - casa-notificador: mensagens de pronto e de recusa.
@@ -35,3 +35,5 @@
   - Resposta: não entra. Mostrar o prazo de 1 dia útil. (Larissa, PO, 2026-12-22)
 - [x] P-04 (negócio, aberta pela resposta da P-02): o pedido fica guardado só até a loja fechar. E quem compra perto do fechamento? Com a loja fechando às 18h, a compra das 16h pode ficar pronta às 18h, sem tempo para retirar. Esconder a opção perde venda; guardar para o dia seguinte ocupa o balcão à noite.
   - Resposta: esconder a opção quando faltarem menos de 3 horas para fechar. Assim sobra pelo menos 1 hora para retirar. (Larissa, PO, 2026-12-22)
+- [x] P-05 (negócio, aberta na revisão da arquitetura): o que o cliente vê se a loja não responder em 2 horas? Cancelar sozinho perde a venda; não mostrar nada deixa o cliente sem saber.
+  - Resposta: mostrar "Atrasado" no acompanhamento e alertar a loja. O pedido continua valendo, e o cliente recebe o aviso de pronto ou de recusa quando a loja responder. (Larissa, PO, 2026-12-22)
