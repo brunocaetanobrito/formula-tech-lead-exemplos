@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PedidoSeparado.v1",
+  "description": "Evento: a loja separou todos os itens.",
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifica a mensagem. Repetiu, é duplicada."
+    },
+    "pedidoId": {
+      "type": "string"
+    },
+    "lojaId": {
+      "type": "string"
+    },
+    "ocorridoEm": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "guardadoAte": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "eventId",
+    "pedidoId",
+    "lojaId",
+    "ocorridoEm",
+    "guardadoAte"
+  ]
+}
